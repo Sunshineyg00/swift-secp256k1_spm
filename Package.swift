@@ -4,6 +4,15 @@ import PackageDescription
 
 let package = Package(
     name: "swift-secp256k1",
+    
+    // ⭐️ 添加平台支持 - 支持 iOS 16.0+
+    platforms: [
+        .iOS(.v16),
+        .macOS(.v13),
+        .tvOS(.v16),
+        .watchOS(.v9)
+    ],
+    
     products: [
         // WARNING: These APIs should not be considered stable and may change at any time.
         .library(name: "libsecp256k1", targets: ["libsecp256k1"]),
@@ -11,13 +20,16 @@ let package = Package(
         .library(name: "P256K", targets: ["P256K"]),
         .library(name: "ZKP", targets: ["ZKP"])
     ],
+    
+    // ⭐️ 注释掉所有开发依赖 - 这些只在开发库时需要
     dependencies: [
         // Dependencies used for package development
-        .package(url: "https://github.com/csjones/lefthook-plugin.git", exact: "1.11.12"),
-        .package(url: "https://github.com/21-DOT-DEV/swift-plugin-tuist.git", exact: "4.48.2"),
-        .package(url: "https://github.com/nicklockwood/SwiftFormat.git", exact: "0.55.5"),
-        .package(url: "https://github.com/realm/SwiftLint.git", exact: "0.59.1")
+        // .package(url: "https://github.com/csjones/lefthook-plugin.git", exact: "2.0.3"),
+        // .package(url: "https://github.com/21-DOT-DEV/swift-plugin-tuist.git", exact: "4.83.0"),
+        // .package(url: "https://github.com/nicklockwood/SwiftFormat.git", exact: "0.58.5"),
+        // .package(url: "https://github.com/realm/SwiftLint.git", exact: "0.62.2")
     ],
+    
     targets: [
         .target(name: "P256K", dependencies: ["libsecp256k1"]),
         .target(name: "ZKP", dependencies: ["libsecp256k1_zkp"]),
